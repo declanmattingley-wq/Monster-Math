@@ -210,40 +210,40 @@
   <canvas id="fx-canvas"></canvas>
 
   <!-- TOP NAVIGATION BAR -->
-  <header class="w-full max-w-3xl mx-auto px-3 pt-3 pb-2 flex items-center justify-between gap-2 z-20">
+  <header class="w-full max-w-3xl mx-auto px-2.5 sm:px-4 pt-3 pb-1.5 flex items-center justify-between gap-1.5 sm:gap-2.5 z-20">
     <!-- Monster Stables Button -->
-    <button id="btn-open-den" class="btn-chunky flex items-center gap-2 bg-gradient-to-b from-amber-400 to-amber-500 text-slate-950 font-bold px-3.5 py-2.5 rounded-2xl border-2 border-amber-200">
-      <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+    <button id="btn-open-den" class="btn-chunky flex-shrink-0 flex items-center gap-1.5 sm:gap-2 bg-gradient-to-b from-amber-400 to-amber-500 text-slate-950 font-bold px-2.5 sm:px-3.5 py-2 rounded-2xl border-2 border-amber-200">
+      <svg class="w-6 h-6 sm:w-7 sm:h-7 flex-shrink-0" viewBox="0 0 36 36" fill="none">
         <path d="M4 17L18 6L32 17V30H4V17Z" fill="#1e1b4b" stroke="#fde047" stroke-width="2.2" stroke-linejoin="round"/>
         <rect x="12" y="19" width="12" height="11" rx="2" fill="#38bdf8"/>
         <path d="M12 19L24 30M24 19L12 30" stroke="#1e1b4b" stroke-width="2"/>
       </svg>
       <div class="text-left leading-tight">
-        <div class="text-xs uppercase tracking-wider opacity-80">Stables</div>
-        <div class="text-base" id="den-count-badge">1 Found</div>
+        <div class="text-[10px] sm:text-xs uppercase tracking-wider opacity-80">Stables</div>
+        <div class="text-xs sm:text-base whitespace-nowrap" id="den-count-badge">1/503</div>
       </div>
     </button>
 
     <!-- Egg Hatchery Meter -->
-    <button id="btn-egg-status" class="btn-chunky flex-1 max-w-xs flex items-center gap-2.5 bg-slate-800/90 border-2 border-indigo-400/50 px-3 py-2 rounded-2xl">
-      <div id="header-egg-icon" class="w-9 h-9 flex-shrink-0 flex items-center justify-center">
+    <button id="btn-egg-status" class="btn-chunky flex-1 min-w-0 max-w-xs flex items-center gap-2 bg-slate-800/90 border-2 border-indigo-400/50 px-2.5 py-1.5 sm:py-2 rounded-2xl">
+      <div id="header-egg-icon" class="w-7 h-7 sm:w-9 sm:h-9 flex-shrink-0 flex items-center justify-center">
         <!-- Egg SVG injected via JS -->
       </div>
-      <div class="flex-1 text-left">
-        <div class="flex justify-between items-center text-xs font-bold text-indigo-200 mb-1">
-          <span id="egg-meter-label">NEXT EGG</span>
-          <span id="egg-meter-text">0 / 3</span>
+      <div class="flex-1 min-w-0 text-left">
+        <div class="flex justify-between items-center gap-1 text-[10px] sm:text-xs font-bold text-indigo-200 mb-1">
+          <span id="egg-meter-label" class="truncate">NEXT EGG</span>
+          <span id="egg-meter-text" class="flex-shrink-0">0/3</span>
         </div>
-        <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden p-0.5 border border-indigo-500/40">
+        <div class="w-full h-2.5 sm:h-3 bg-slate-950 rounded-full overflow-hidden p-0.5 border border-indigo-500/40">
           <div id="egg-meter-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300 rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
       </div>
     </button>
 
-    <!-- Sound Toggle & Hold-to-Unlock Parent Settings -->
-    <div class="flex items-center gap-2">
-      <button id="btn-fullscreen-toggle" aria-label="Toggle Fullscreen" title="Fullscreen Mode" class="btn-chunky bg-slate-700 hover:bg-slate-600 border-2 border-slate-500 p-2.5 rounded-2xl text-slate-200">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fullscreen, Sound Toggle & Hold-to-Unlock Parent Settings -->
+    <div class="flex-shrink-0 flex items-center gap-1.5">
+      <button id="btn-fullscreen-toggle" aria-label="Toggle Fullscreen" title="Fullscreen Mode" class="btn-chunky bg-slate-700 hover:bg-slate-600 border-2 border-slate-500 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl text-slate-200">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 3 21 3 21 9"></polyline>
           <polyline points="9 21 3 21 3 15"></polyline>
           <line x1="21" y1="3" x2="14" y2="10"></line>
@@ -251,13 +251,13 @@
         </svg>
       </button>
 
-      <button id="btn-sound-toggle" aria-label="Toggle Sound Effects" class="btn-chunky bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-300/40 p-2.5 rounded-2xl text-white">
-        <svg id="icon-sound-on" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <button id="btn-sound-toggle" aria-label="Toggle Sound Effects" class="btn-chunky bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-300/40 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl text-white">
+        <svg id="icon-sound-on" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
         </svg>
-        <svg id="icon-sound-off" class="w-6 h-6 hidden text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg id="icon-sound-off" class="w-5 h-5 sm:w-6 sm:h-6 hidden text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <line x1="23" y1="9" x2="17" y2="15"></line>
           <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -265,8 +265,8 @@
       </button>
 
       <!-- Parent Gate Button (Hold 2s) -->
-      <button id="btn-parent-gate" aria-label="Hold 2 seconds for Parent Settings" class="relative btn-chunky bg-slate-700 border-2 border-slate-500 p-2.5 rounded-2xl text-slate-200 overflow-hidden">
-        <svg class="w-6 h-6 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <button id="btn-parent-gate" aria-label="Hold 2 seconds for Parent Settings" class="relative btn-chunky bg-slate-700 border-2 border-slate-500 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl text-slate-200 overflow-hidden">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
@@ -281,33 +281,33 @@
   </div>
 
   <!-- MAIN ARENA -->
-  <main class="flex-1 w-full max-w-3xl mx-auto px-3 py-1 flex flex-col justify-between gap-3 z-10">
+  <main class="flex-1 w-full max-w-3xl mx-auto px-2.5 sm:px-4 pb-3 pt-1 flex flex-col justify-between gap-2.5 sm:gap-3.5 z-10">
 
     <!-- ACTIVE BUDDY & EVOLUTION BANNER -->
-    <section class="bg-slate-800/75 backdrop-blur-md border-2 border-indigo-400/30 rounded-3xl p-3 flex items-center justify-between gap-3 shadow-xl">
-      <div class="flex items-center gap-3">
+    <section class="bg-slate-800/75 backdrop-blur-md border-2 border-indigo-400/30 rounded-3xl p-2.5 sm:p-3.5 flex items-center justify-between gap-3 shadow-xl">
+      <div class="flex items-center gap-3 w-full">
         <!-- Buddy Avatar -->
-        <div id="active-buddy-avatar" class="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-b from-indigo-900 to-slate-900 rounded-2xl border-2 border-cyan-400/60 flex items-center justify-center p-1.5 cursor-pointer animate-buddy shadow-inner">
+        <div id="active-buddy-avatar" class="w-16 h-16 sm:w-24 sm:h-24 flex-shrink-0 bg-gradient-to-b from-indigo-900 to-slate-900 rounded-2xl border-2 border-cyan-400/60 flex items-center justify-center p-1.5 cursor-pointer animate-buddy shadow-inner">
           <!-- Active Monster SVG -->
         </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="active-buddy-stage-pill" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="active-buddy-stage-pill" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
               STAGE 1 • ROOKIE
             </span>
-            <span id="active-buddy-type-pill" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
+            <span id="active-buddy-type-pill" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
               MECHA-DINO
             </span>
           </div>
-          <h1 id="active-buddy-name" class="text-xl sm:text-2xl font-bold text-white tracking-wide mt-0.5">Sparkrex</h1>
+          <h1 id="active-buddy-name" class="text-lg sm:text-2xl font-bold text-white tracking-wide mt-0.5 truncate">Sparkrex</h1>
 
           <!-- Evolution XP Bar -->
-          <div class="mt-1.5 w-44 sm:w-56">
-            <div class="flex justify-between text-[11px] font-bold text-cyan-200 mb-0.5">
+          <div class="mt-1 w-full max-w-xs">
+            <div class="flex justify-between text-[10px] sm:text-[11px] font-bold text-cyan-200 mb-0.5">
               <span id="evo-bar-label">EVOLUTION POWER</span>
               <span id="evo-bar-text">0 / 4 XP</span>
             </div>
-            <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden p-0.5 border border-cyan-400/40">
+            <div class="w-full h-2.5 sm:h-3 bg-slate-950 rounded-full overflow-hidden p-0.5 border border-cyan-400/40">
               <div id="evo-bar-fill" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
@@ -316,27 +316,27 @@
     </section>
 
     <!-- PUZZLE BOARD -->
-    <section id="puzzle-container" class="flex-1 bg-slate-900/80 border-2 border-indigo-400/30 rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center relative shadow-2xl min-h-[230px]">
+    <section id="puzzle-container" class="flex-1 bg-slate-900/80 border-2 border-indigo-400/30 rounded-3xl px-3 py-4 sm:p-6 flex flex-col items-center justify-center relative shadow-2xl min-h-[210px]">
       <!-- Mode Title Pill -->
-      <div id="puzzle-mode-banner" class="absolute top-3 left-1/2 -translate-x-1/2 bg-indigo-950/90 border border-indigo-400/40 px-4 py-1 rounded-full text-xs sm:text-sm font-bold text-indigo-200 whitespace-nowrap">
+      <div id="puzzle-mode-banner" class="bg-indigo-950/90 border border-indigo-400/40 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold text-indigo-200 text-center max-w-full truncate">
         🚂 Fill the Missing Number!
       </div>
 
       <!-- Slots Container -->
-      <div id="slots-wrapper" class="w-full flex items-center justify-center gap-2 sm:gap-4 mt-5 flex-wrap">
+      <div id="slots-wrapper" class="w-full flex items-center justify-center gap-2 sm:gap-4 my-auto py-3 flex-wrap">
         <!-- Puzzle slots generated dynamically -->
       </div>
 
       <!-- Encouragement / Feedback Banner -->
-      <div id="feedback-banner" class="mt-4 h-8 flex items-center justify-center text-lg sm:text-xl font-bold text-amber-300 tracking-wide">
+      <div id="feedback-banner" class="h-7 flex items-center justify-center text-base sm:text-xl font-bold text-amber-300 tracking-wide text-center">
         Tap or drag the missing number!
       </div>
     </section>
 
     <!-- INPUT AREA (DRAG TILES OR CUSTOM KEYPAD) -->
-    <section id="input-area" class="bg-slate-800/90 border-2 border-indigo-400/30 rounded-3xl p-3 sm:p-4 shadow-xl">
+    <section id="input-area" class="bg-slate-800/90 border-2 border-indigo-400/30 rounded-3xl p-2.5 sm:p-4 shadow-xl">
       <!-- Drag & Drop Choices Container -->
-      <div id="drag-choices-container" class="flex items-center justify-center gap-3 sm:gap-5 flex-wrap min-h-[84px]">
+      <div id="drag-choices-container" class="flex items-center justify-center gap-2.5 sm:gap-5 flex-wrap min-h-[68px] sm:min-h-[84px]">
         <!-- Number tiles generated dynamically -->
       </div>
 
@@ -2305,26 +2305,26 @@
 
       const range = appState.settings.range;
       const isCompactMode = range > 12;
-      const isMediumMode = range > 6 && range <= 12;
+      const isMediumMode = range > 5 && range <= 12;
 
       // Adapt spacing and slot dimensions cleanly for any count from 5 to 20 boxes
       slotsWrapper.className = isCompactMode
-        ? 'w-full grid grid-cols-5 gap-1.5 sm:gap-2.5 mt-5'
+        ? 'w-full grid grid-cols-5 gap-1.5 sm:gap-2.5 my-auto py-2'
         : isMediumMode
-          ? 'w-full grid grid-cols-5 gap-2 sm:gap-3 mt-5'
-          : 'w-full flex items-center justify-center gap-2 sm:gap-4 mt-5 flex-wrap';
+          ? 'w-full grid grid-cols-5 gap-2 sm:gap-3 my-auto py-2'
+          : 'w-full grid grid-cols-5 gap-1.5 sm:gap-3.5 max-w-xl mx-auto my-auto py-2';
 
       const sizeClasses = isCompactMode
-        ? 'w-full min-h-[62px] sm:min-h-[72px] py-1 px-0.5 rounded-xl border-2 overflow-hidden'
+        ? 'w-full min-h-[58px] sm:min-h-[72px] py-1 px-0.5 rounded-xl border-2 overflow-hidden'
         : isMediumMode
-          ? 'w-full min-h-[72px] sm:min-h-[84px] py-1 px-1 rounded-2xl border-3 overflow-hidden'
-          : 'w-20 min-h-[96px] sm:w-24 sm:min-h-[112px] py-1.5 px-1 rounded-2xl border-4 overflow-hidden';
+          ? 'w-full min-h-[68px] sm:min-h-[84px] py-1 px-1 rounded-2xl border-3 overflow-hidden'
+          : 'w-full min-h-[80px] sm:min-h-[108px] py-1.5 px-1 rounded-2xl border-3 sm:border-4 overflow-hidden';
 
       const textSizeClasses = isCompactMode
         ? 'text-lg sm:text-xl'
         : isMediumMode
           ? 'text-xl sm:text-2xl'
-          : 'text-3xl sm:text-4xl';
+          : 'text-2xl sm:text-4xl';
 
       currentPuzzle.items.forEach(item => {
         const isFilled = item.filledValue !== null;
@@ -2401,7 +2401,7 @@
       currentPuzzle.choices.forEach((num, idx) => {
         const isSelected = currentPuzzle.selectedTileVal === num;
         const tile = document.createElement('div');
-        tile.className = `draggable-tile btn-chunky bg-gradient-to-b ${tileColors[idx % tileColors.length]} border-4 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-bold ${isSelected ? 'selected-tile' : ''}`;
+        tile.className = `draggable-tile btn-chunky bg-gradient-to-b ${tileColors[idx % tileColors.length]} border-3 sm:border-4 w-14 h-14 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-2xl sm:text-4xl font-bold ${isSelected ? 'selected-tile' : ''}`;
         tile.textContent = num;
         tile.dataset.value = num;
 
@@ -2963,9 +2963,9 @@
       } else {
         document.getElementById('header-egg-icon').innerHTML = getEggSVG(nextEggId, chosenType, chosenRare);
         document.getElementById('egg-meter-label').textContent = chosenType
-          ? `${chosenRare ? '👑 ' : ''}${chosenTypeLabel} EGG`
+          ? `${chosenRare ? '👑 ' : ''}${chosenTypeLabel}`
           : `EGG #${nextMonsterIndex + 1}`;
-        document.getElementById('egg-meter-text').textContent = `${eggProgress} / ${currentEggReq}`;
+        document.getElementById('egg-meter-text').textContent = `${eggProgress}/${currentEggReq}`;
         document.getElementById('egg-meter-bar').style.width = `${Math.min(100, (eggProgress / currentEggReq) * 100)}%`;
       }
 

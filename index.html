@@ -8,6 +8,40 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#1e1b4b" />
   <title>Monster Math Hatchery</title>
+  <link id="pwa-manifest" rel="manifest" />
+  <link rel="apple-touch-icon" id="apple-touch-icon" />
+  <script>
+    // Dynamically inject Web App Manifest & SVG App Icon so Android Chrome & iOS Safari launch fullscreen ("standalone") without an address bar
+    (function setupStandalonePWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+        <rect width="192" height="192" rx="42" fill="#1e1b4b"/>
+        <ellipse cx="96" cy="102" rx="52" ry="64" fill="#f8fafc" stroke="#fde047" stroke-width="6"/>
+        <path d="M52 86 Q96 64 140 86 Q134 118 96 114 Q58 118 52 86 Z" fill="#ef4444"/>
+        <polygon points="96,76 108,94 96,112 84,94" fill="#fde047"/>
+      </svg>`;
+      const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+      const appleIcon = document.getElementById('apple-touch-icon');
+      if (appleIcon) appleIcon.href = iconDataUrl;
+
+      const manifest = {
+        name: 'Monster Math Hatchery',
+        short_name: 'Monster Math',
+        start_url: window.location.href,
+        scope: window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1),
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#1e1b4b',
+        theme_color: '#1e1b4b',
+        icons: [
+          { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestEl = document.getElementById('pwa-manifest');
+      if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -208,6 +242,15 @@
 
     <!-- Sound Toggle & Hold-to-Unlock Parent Settings -->
     <div class="flex items-center gap-2">
+      <button id="btn-fullscreen-toggle" aria-label="Toggle Fullscreen" title="Fullscreen Mode" class="btn-chunky bg-slate-700 hover:bg-slate-600 border-2 border-slate-500 p-2.5 rounded-2xl text-slate-200">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+
       <button id="btn-sound-toggle" aria-label="Toggle Sound Effects" class="btn-chunky bg-indigo-600 hover:bg-indigo-500 border-2 border-indigo-300/40 p-2.5 rounded-2xl text-white">
         <svg id="icon-sound-on" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -270,15 +313,6 @@
           </div>
         </div>
       </div>
-
-      <!-- New Puzzle Shuffle Button -->
-      <button id="btn-new-puzzle" aria-label="New Puzzle" class="btn-chunky bg-gradient-to-b from-cyan-400 to-blue-600 border-2 border-cyan-200 text-white p-3 rounded-2xl flex flex-col items-center justify-center min-w-[68px]">
-        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 4 23 10 17 10"></polyline>
-          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-        </svg>
-        <span class="text-[11px] font-bold uppercase mt-0.5">New</span>
-      </button>
     </section>
 
     <!-- PUZZLE BOARD -->
@@ -3263,9 +3297,16 @@
       AudioEngine.monsterChirp(shownStage);
     });
 
-    document.getElementById('btn-new-puzzle').addEventListener('click', () => {
+    document.getElementById('btn-fullscreen-toggle').addEventListener('click', () => {
       AudioEngine.tap();
-      generatePuzzle();
+      if (!document.fullscreenElement) {
+        const el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
     });
 
     document.getElementById('btn-sound-toggle').addEventListener('click', () => {
